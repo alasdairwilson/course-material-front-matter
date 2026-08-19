@@ -5466,7 +5466,9 @@ function readDocument(file) {
     return {};
   }
   try {
-    return YAML.parse(match[1]) || {};
+    const value = YAML.parse(match[1]) || {};
+    console.log(`\u2713 ${path.relative(root, file)}`);
+    return value;
   } catch (error) {
     errors.push(`${file}: invalid YAML (${error.message.split("\n")[0]})`);
     return {};
