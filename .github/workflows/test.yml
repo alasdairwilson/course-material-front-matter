@@ -5,5 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: ruby bin/validate.rb test-fixtures/valid
-      - run: '! ruby bin/validate.rb test-fixtures/invalid'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: node src/index.js test-fixtures/valid
+      - run: '! node src/index.js test-fixtures/invalid'

@@ -13,4 +13,4 @@ The validator checks YAML front matter at material, theme, course, and section l
 
 Dependency targets are intentionally not checked: they can refer to material in other repositories aggregated by a Gutenberg deployment.
 
-Run locally with `ruby bin/validate.rb path/to/material`.
+Run locally with `node src/index.js path/to/material`. The published action runs the bundled `dist/index.js` with Node 22.
