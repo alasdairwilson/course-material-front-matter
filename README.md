@@ -4,7 +4,7 @@ GitHub Action for validating Gutenberg course-material metadata and filesystem r
 
 ```yaml
 - name: Validate course material
-  uses: OxfordRSE/course-material-front-matter@main
+  uses: alasdairwilson/course-material-front-matter@main
   with:
     directory: "."
 ```
