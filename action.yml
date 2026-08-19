@@ -1,0 +1,16 @@
+name: Course material front matter
+description: Validate Gutenberg course-material metadata and references
+author: Oxford Research Software Engineering
+inputs:
+  directory:
+    description: Root directory containing the material repository
+    required: false
+    default: .
+runs:
+  using: composite
+  steps:
+    - name: Validate course material
+      shell: bash
+      env:
+        MATERIAL_DIRECTORY: ${{ inputs.directory }}
+      run: ruby "$GITHUB_ACTION_PATH/bin/validate.rb" "$MATERIAL_DIRECTORY"
