@@ -11,4 +11,15 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node src/index.js test-fixtures/valid
-      - run: '! node src/index.js test-fixtures/invalid'
+      - name: Expected failure: missing referenced theme
+        run: '! node src/index.js test-fixtures/invalid'
+      - name: Expected failure: malformed YAML
+        run: '! node src/index.js test-fixtures/invalid-yaml'
+      - name: Expected failure: missing required field
+        run: '! node src/index.js test-fixtures/missing-field'
+      - name: Expected failure: invalid field type
+        run: '! node src/index.js test-fixtures/invalid-type'
+      - name: Expected failure: missing section file
+        run: '! node src/index.js test-fixtures/missing-section'
+      - name: Expected failure: invalid track shape
+        run: '! node src/index.js test-fixtures/invalid-tracks'
